@@ -4,7 +4,7 @@
 
 **[Acessar o sistema](https://diretorio-direito.vercel.app/)**
 
-![Tela do sistema preenchida com dados fictícios](img/screenshot.png)
+![Tela do sistema preenchida com dados fictícios](img/6529DE1D-C188-44BB-B340-70F581596D20_1_201_a.jpeg)
 
 ## Como rodar
 
