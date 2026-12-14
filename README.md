@@ -1,58 +1,55 @@
+# Lista de Presença | Diretório Acadêmico de Direito (UNIFG)
 
+> Registra a presença em palestras e gera a lista em PDF, para evitar a emissão indevida de certificados.
 
-<h1 align="center"> Sistema de Cadastro | Diretório Acadêmico de Direito (UNIFG) </h1>
-<p align="center"> Marcela Lira | Pres.Diretório </p>
+**[Acessar o sistema](https://diretorio-direito.vercel.app/)**
 
-<img src="https://github.com/LukeCesar7/Diretorio_Direito/blob/main/img/6529DE1D-C188-44BB-B340-70F581596D20_1_201_a.jpeg">
+![Tela do sistema preenchida com dados fictícios](img/screenshot.png)
 
-### Descrição
+## Como rodar
 
-<hr>
+Requer Git, Python 3 e conexão com a internet.
 
- - Ata de assinatura eletrônica que resolve o problema de emissão de certificado de presença indevido.
+```bash
+git clone https://github.com/LukeCesar7/Diretorio_Direito.git
+cd Diretorio_Direito
+python -m http.server 8000
+```
 
-<hr>
+Depois, abra <http://localhost:8000>. Em alguns sistemas, o comando é `python3`.
 
-### Características.
+## Como usar
 
- - -
+1. Cada participante informa o **nome** (obrigatório), a matrícula e o e-mail (opcionais) e clica em **Confirmar Presença**.
+2. O organizador preenche **Palestrante(s)** e **Tema(s)**.
+3. Ao final do evento, clica em **Lista de Participantes/PDF** para baixar o arquivo `dad_lista.pdf`.
 
-     * Cadastro de Presentes;
-       
-       - Adicionar membro: Nome, matrícula e email ( possibilidade de deixar em branco ).
-       - Geração de PDF externo.
-       - Campo nome obrigatório
-         
-     * Versão de sistema offline;
-       
-       - Download de PDF para fins de encaminhameto. 
-       - Objetivo de não depender da intranet da faculdade.
-         
-### Como operar 
+> ⚠️ **Não recarregue nem feche a página antes de baixar o PDF.** Os registros ficam apenas na memória do navegador e serão perdidos.
 
-<hr>
+## Stack e decisões
 
-- https://diretorio-direito.vercel.app/
-  
-- Uma vez aberta a página, a mesma já estará pronta para uso.
-  
-  * Atenção, a atualização da página acarretará na perca de dados armazenados.
-    
-- Primeiro, preencha a seção "Informações da Palestra"
-  
-- Aceita qualquer tipo de letra, número e símbolo! Também aceita ser deixado em branco.
+| Escolha | Em vez de | Por quê |
+|---|---|---|
+| HTML, CSS e JavaScript puros | React ou outro framework | É uma única tela, sem etapa de build e fácil de manter. |
+| [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 | Gerar o PDF em um servidor | O arquivo é criado no próprio navegador. |
+| Dados em memória | Banco de dados | Dispensa back-end e não armazena dados pessoais em servidor. |
+| Vercel | Intranet da faculdade | O acesso não depende da infraestrutura da instituição. |
 
-- Uma vez preenchidas as informações, as mesmas se tornam persistências na seção.
+O jsPDF e a fonte são carregados de CDNs. Por isso, a página precisa de internet ao ser aberta e ainda não é totalmente offline.
 
-- Após a primeira etapa, a segunda será preencher o a confirmação continua de presentes com as respectivas informações.
+## O que eu faria diferente
 
-- O preenchimento tem com obrigação os campos nome e matrícula e aperte em confimar, para registrar em documento.
+- **Salvar os registros no navegador** (`localStorage`), para que uma atualização da página não apague a lista.
+- **Funcionar offline de verdade**, incluindo o jsPDF no projeto e usando um *service worker*.
+- **Validar os registros**, bloqueando duplicados e e-mails em formato inválido.
+- **Confirmar a identidade do participante**, por exemplo com um código exibido no auditório. Hoje, qualquer nome digitado é aceito.
+- **Melhorar o PDF**, repetindo o cabeçalho em cada página e quebrando textos longos.
 
-- Após o término do evento, basta apenas clicar no segundo e último botão para gerar a lista de pdf com o cadastro dos presentes.]
-  
-  * Atenção, a atualização da página acarreta na perca de informações já registradas.
+## Créditos
 
+- Desenvolvimento: [Luquian César](https://github.com/LukeCesar7)
+- Presidência do Diretório Acadêmico: Marcela Lira
 
-    
+## Licença
 
-
+Distribuído sob a [licença MIT](LICENSE).
