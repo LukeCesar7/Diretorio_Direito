@@ -1,4 +1,4 @@
-# Lista de Presença | Diretório Acadêmico de Direito (UNIFG)
+# Lista de Presença | Diretório Acadêmico de Direito
 
 > Registra a presença em palestras e gera a lista em PDF, para evitar a emissão indevida de certificados.
 
