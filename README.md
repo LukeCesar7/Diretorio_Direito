@@ -9,7 +9,7 @@
 
 <hr>
 
- - Ata de assinatura eletrônica com foco em sutentabilidade e automatização de cadastro;
+ - Ata de assinatura eletrônica que resolve o problema de emissão de certificado de presença indevido.
 
 <hr>
 
